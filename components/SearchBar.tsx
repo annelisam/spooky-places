@@ -66,16 +66,16 @@ export default function SearchBar({ onSearch, onAddLocation }: SearchBarProps) {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 mb-6">
-      <form onSubmit={handleSubmit} className="flex gap-3">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-md p-4 md:p-6 mb-6">
+      <form onSubmit={handleSubmit} className="flex flex-col md:flex-row gap-3">
         <div className="flex-1 relative" ref={wrapperRef}>
           <input
             type="text"
-            placeholder="Search location (address, neighborhood, city)..."
+            placeholder="Search location..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
-            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700"
+            className="w-full px-4 py-4 md:py-3 text-base md:text-sm border-2 md:border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700 font-medium md:font-normal"
           />
 
           {/* Autocomplete dropdown */}
@@ -86,7 +86,7 @@ export default function SearchBar({ onSearch, onAddLocation }: SearchBarProps) {
                   key={index}
                   type="button"
                   onClick={() => handleSelectSuggestion(suggestion)}
-                  className="w-full text-left px-4 py-2 hover:bg-purple-50 dark:hover:bg-purple-900 text-sm text-gray-700 dark:text-gray-300 border-b border-gray-100 dark:border-gray-700 last:border-b-0"
+                  className="w-full text-left px-4 py-3 hover:bg-purple-50 dark:hover:bg-purple-900 text-sm md:text-xs text-gray-700 dark:text-gray-300 border-b border-gray-100 dark:border-gray-700 last:border-b-0"
                 >
                   {suggestion.display_name}
                 </button>
@@ -94,20 +94,23 @@ export default function SearchBar({ onSearch, onAddLocation }: SearchBarProps) {
             </div>
           )}
         </div>
-        <button
-          type="submit"
-          className="px-6 py-3 bg-purple-600 dark:bg-purple-700 text-white rounded-lg hover:bg-purple-700 dark:hover:bg-purple-600 transition-colors font-medium"
-        >
-          Search
-        </button>
-        <button
-          type="button"
-          onClick={onAddLocation}
-          className="px-6 py-3 bg-gray-800 dark:bg-gray-700 text-white rounded-lg hover:bg-gray-900 dark:hover:bg-gray-600 transition-colors font-medium flex items-center gap-2"
-        >
-          <span className="text-xl">+</span>
-          Add Location
-        </button>
+        <div className="flex gap-3">
+          <button
+            type="submit"
+            className="flex-1 md:flex-none px-6 py-4 md:py-3 bg-purple-600 dark:bg-purple-700 text-white rounded-lg hover:bg-purple-700 dark:hover:bg-purple-600 transition-colors font-medium text-base md:text-sm"
+          >
+            Search
+          </button>
+          <button
+            type="button"
+            onClick={onAddLocation}
+            className="flex-1 md:flex-none px-6 py-4 md:py-3 bg-gray-800 dark:bg-gray-700 text-white rounded-lg hover:bg-gray-900 dark:hover:bg-gray-600 transition-colors font-medium flex items-center justify-center gap-2 text-base md:text-sm"
+          >
+            <span className="text-xl">+</span>
+            <span className="hidden sm:inline">Add Location</span>
+            <span className="sm:hidden">Add</span>
+          </button>
+        </div>
       </form>
     </div>
   );

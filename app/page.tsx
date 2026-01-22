@@ -355,7 +355,7 @@ export default function Home() {
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Map */}
-            <div className="lg:sticky lg:top-8 h-[600px]">
+            <div className="lg:sticky lg:top-8 h-[400px] md:h-[500px] lg:h-[600px] relative z-0">
               <Map
                 locations={locations}
                 center={mapCenter}
@@ -365,7 +365,7 @@ export default function Home() {
             </div>
 
             {/* Location Cards */}
-            <div className="space-y-6">
+            <div className="space-y-6 relative z-10">
               {locations.length === 0 ? (
                 <div className="text-center py-12 bg-white rounded-lg shadow-md">
                   <p className="text-xl text-gray-600 mb-4">No haunted places found</p>
